@@ -7,17 +7,6 @@ async function login(page, email, password) {
   await page.getByRole("button", { name: "Sign In" }).click();
   await expect(page.getByTestId("nav-bookings")).toBeVisible();
 }
-async function createBookingFromFilters(page, bookingData) {
-  const {
-    searchText,
-    category,
-    city,
-    quantity,
-    customerName,
-    customerEmail,
-    phone,
-  } = bookingData;
-}
 
 // ═══ Helper 2: book one event, return its payload ═══
 async function createBookingFromFilters(page, bookingData) {
@@ -86,8 +75,8 @@ async function createBookingFromFilters(page, bookingData) {
 function findBookingCardByRef(page, bookingRef) {
   return page.getByTestId("booking-card").filter({ hasText: bookingRef });
 }
-function openBookingDetailFromCard(card) {
-  card.getByRole("button", { name: "View Details" }).click();
+async function openBookingDetailFromCard(card) {
+  await card.getByRole("button", { name: "View Details" }).click();
 }
 
 module.exports = {
